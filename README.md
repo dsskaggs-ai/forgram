@@ -45,7 +45,20 @@ Forgram is independent of Ford Motor Company, FORScan and Vgate. None of them sp
 
 ## Installation (Linux)
 
-### 1. System Prerequisites
+### Download for Linux x86-64
+
+Download [the prebuilt archive](https://github.com/dsskaggs-ai/forgram/releases/download/v0.1.0/forgram-v0.1.0-linux-x86_64.tar.gz) and [its checksum](https://github.com/dsskaggs-ai/forgram/releases/download/v0.1.0/forgram-v0.1.0-linux-x86_64.tar.gz.sha256) into the same directory. Run these commands there. No Rust toolchain or root access is needed.
+
+```bash
+sha256sum -c forgram-v0.1.0-linux-x86_64.tar.gz.sha256 &&
+tar -xzf forgram-v0.1.0-linux-x86_64.tar.gz &&
+cd forgram-v0.1.0-linux-x86_64 &&
+./install.sh
+```
+
+Launch **Forgram** from your application menu or run `~/.local/bin/forgram`. Try `~/.local/bin/forgram-cli --sim bronco scan` without a vehicle. The binaries target x86-64 Linux with glibc 2.35 or newer and libudev. The GUI needs Wayland or X11 and OpenGL. For USB access, see the optional rule below.
+
+### 1. System Prerequisites for Building from Source
 Install Rust (`rustup`) and standard Linux desktop/serial dev libraries:
 
 - **Arch Linux / Omarchy:**

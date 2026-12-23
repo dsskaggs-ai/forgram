@@ -5,5 +5,5 @@ Exec=forgram
 Icon=forgram
 Terminal=false
 Type=Application
-Categories=Utility;Development;
+Categories=Utility;
 Keywords=ford;obd2;forscan;vlinker;can;diagnostics;
