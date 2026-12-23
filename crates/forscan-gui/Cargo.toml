@@ -1,0 +1,24 @@
+[package]
+name = "forscan-gui"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "Forgram desktop app for Linux Ford diagnostics and As-Built programming with Vgate vLinker FS USB. Independent project built with respect for FORScan and its team."
+
+[[bin]]
+name = "forgram"
+path = "src/main.rs"
+
+[dependencies]
+forscan-core = { path = "../forscan-core" }
+eframe.workspace = true
+egui.workspace = true
+egui_plot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+log.workspace = true
+env_logger.workspace = true
+rfd.workspace = true
+dirs.workspace = true

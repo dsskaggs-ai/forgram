@@ -1,0 +1,19 @@
+# Rust build artifacts
+/target
+**/*.rs.bk
+
+# Personal vehicle As-Built backups, logs, and telemetry captures (NEVER commit VIN/vehicle data)
+*.abt
+*.ab
+*.csv
+*dtc-report*.txt
+backups/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

@@ -1,0 +1,604 @@
+[
+  {
+    "id": "f150_double_honk_disable",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Double Horn Honk on Exit (Engine Running)",
+    "category": "ChimesAndAlerts",
+    "summary": "Eliminates the loud double horn honk when exiting the running vehicle with the key fob in your pocket.",
+    "note": "BdyCM 726-63-02 xxx* xxxx xx-- (0=Disabled, 1=Enabled). Works on 2021-2026 F-150, 2022+ Super Duty, 2022+ Bronco & Expedition.",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Factory Enabled (Honks Twice)",
+        "description": "Default Ford behavior: horn honks twice when leaving running vehicle with fob.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-63-02", "pattern": "xxx* xxxx xx--", "value": "1" }
+        ]
+      },
+      {
+        "label": "Disabled (Silent Exit)",
+        "description": "No double horn honk when stepping out with engine running.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-63-02", "pattern": "xxx* xxxx xx--", "value": "0" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_bambi_mode",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Bambi Mode (Fog Lights On With High Beams)",
+    "category": "Lighting",
+    "summary": "Allows front fog lamps to stay illuminated simultaneously with high beams.",
+    "note": "BdyCM 726-39-02 xxx* xxxx xx-- (0=Allow fogs with high beam, 1=Factory inhibit).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Factory (Fogs Turn Off With High Beams)",
+        "description": "Standard DOT fog lamp inhibit with high beams.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-39-02", "pattern": "xxx* xxxx xx--", "value": "1" }
+        ]
+      },
+      {
+        "label": "Bambi Mode Enabled",
+        "description": "Fog lights stay on alongside high beams.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-39-02", "pattern": "xxx* xxxx xx--", "value": "0" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_global_windows",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Global Window Open & Close (Key Fob + SYNC Menu)",
+    "category": "Convenience",
+    "summary": "Hold Unlock on key fob to roll front windows down remotely; hold Lock to roll them up. Adds Global Window toggle in SYNC 4 Settings.",
+    "note": "Multi-module Livnitup mod across BdyCM (726-11-02), DDM (740-06-02), PDM (741-06-02), and APIM (7D0-09-01).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Disabled (Factory)",
+        "description": "Remote global window open/close disabled.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-11-02", "pattern": "x*xx xxxx xx--", "value": "0" },
+          { "module": "DDM", "address": "740-06-02", "pattern": "x*xx xx--", "value": "0" },
+          { "module": "PDM", "address": "741-06-02", "pattern": "x*xx xx--", "value": "0" }
+        ]
+      },
+      {
+        "label": "Global Open & Close Enabled",
+        "description": "Enables Global Open/Close in BdyCM, DDM, PDM and adds SYNC 4 menu toggle.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-11-02", "pattern": "x*xx xxxx xx--", "value": "1" },
+          { "module": "DDM", "address": "740-06-02", "pattern": "x*xx xx--", "value": "1" },
+          { "module": "PDM", "address": "741-06-02", "pattern": "x*xx xx--", "value": "1" },
+          { "module": "APIM", "address": "7D0-09-01", "pattern": "xxx* xxxx xx--", "value": "1" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_autofold_mirrors",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Power Mirrors — Autofold & Lincoln-Style Autofold",
+    "category": "Convenience",
+    "summary": "Automatically folds power-fold mirrors when locking. Lincoln-style keeps mirrors folded until the driver door opens and closes (ideal when grabbing items from the truck).",
+    "note": "Requires factory power-fold mirror hardware. Modifies DDM 740-03-01 and PDM 741-03-01.",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026"],
+    "options": [
+      {
+        "label": "Disabled",
+        "description": "Mirrors only fold manually via door switch.",
+        "edits": [
+          { "module": "DDM", "address": "740-03-01", "pattern": "x*xx xx--", "value": "0" },
+          { "module": "PDM", "address": "741-03-01", "pattern": "x*xx xx--", "value": "0" }
+        ]
+      },
+      {
+        "label": "Standard Autofold (Unfold on Unlock)",
+        "description": "Folds on Lock, unfolds immediately on Unlock.",
+        "edits": [
+          { "module": "DDM", "address": "740-03-01", "pattern": "x*xx xx--", "value": "8" },
+          { "module": "PDM", "address": "741-03-01", "pattern": "x*xx xx--", "value": "8" }
+        ]
+      },
+      {
+        "label": "Lincoln-Style Autofold (Unfold on Driver Door Close)",
+        "description": "Folds on Lock, stays folded until driver door opens and closes.",
+        "edits": [
+          { "module": "DDM", "address": "740-03-01", "pattern": "x*xx xx--", "value": "8" },
+          { "module": "DDM", "address": "740-03-01", "pattern": "xxx* xx--", "value": "4" },
+          { "module": "PDM", "address": "741-03-01", "pattern": "x*xx xx--", "value": "8" },
+          { "module": "PDM", "address": "741-03-01", "pattern": "xxx* xx--", "value": "4" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_reverse_tilt_mirrors",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Reverse Tilt Side Mirrors (Curb View)",
+    "category": "Convenience",
+    "summary": "Automatically tilts selected side mirror downward when shifting into Reverse to see curbs and trailer hitch alignment.",
+    "note": "Requires memory mirrors (Lariat/King Ranch/Platinum/Limited). Press mirror selector button L or R before shifting to Reverse. DDM 740-03-01 & PDM 741-03-01.",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026"],
+    "options": [
+      {
+        "label": "Disabled (Factory)",
+        "description": "Mirrors remain stationary in Reverse.",
+        "edits": [
+          { "module": "DDM", "address": "740-03-01", "pattern": "xx*x xx--", "value": "0" },
+          { "module": "PDM", "address": "741-03-01", "pattern": "xx*x xx--", "value": "0" }
+        ]
+      },
+      {
+        "label": "Reverse Tilt Enabled",
+        "description": "Enables reverse-gear mirror tilt in DDM and PDM.",
+        "edits": [
+          { "module": "DDM", "address": "740-03-01", "pattern": "xx*x xx--", "value": "4" },
+          { "module": "PDM", "address": "741-03-01", "pattern": "xx*x xx--", "value": "4" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_glare_free_matrix_headlights",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Glare-Free Adaptive Matrix LED Headlights",
+    "category": "Lighting",
+    "summary": "Unlocks European-spec adaptive Glare-Free high beams that dynamically shade oncoming traffic while keeping shoulders brightly lit.",
+    "note": "Requires factory Dynamic Bending / Projector LED headlights (502A+ Lariat/Platinum/Limited/Tremor). Touches APIM 7D0-09-01, IPMA 706-01-01, and BdyCM 726-31-01.",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026"],
+    "options": [
+      {
+        "label": "North America Auto High-Beam (Factory)",
+        "description": "Standard on/off auto high-beam operation.",
+        "edits": [
+          { "module": "IPMA", "address": "706-01-01", "pattern": "xxx* xxxx xx--", "value": "0" },
+          { "module": "APIM", "address": "7D0-09-01", "pattern": "xx*x xxxx xx--", "value": "0" }
+        ]
+      },
+      {
+        "label": "Glare-Free Matrix Enabled",
+        "description": "Enables Glare-Free adaptive matrix shading in IPMA & SYNC 4 lighting menu.",
+        "edits": [
+          { "module": "IPMA", "address": "706-01-01", "pattern": "xxx* xxxx xx--", "value": "2" },
+          { "module": "APIM", "address": "7D0-09-01", "pattern": "xx*x xxxx xx--", "value": "2" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_digital_temps_cluster",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Numeric Coolant & Transmission Temps Above Gauges",
+    "category": "DisplayAndCluster",
+    "summary": "Displays exact numeric temperatures directly above the Engine Coolant and Transmission gauges on the digital cluster.",
+    "note": "IPC 720-07-01 xxxx x*xx xx-- (5=Show Coolant & Trans temps, 0=Factory bars only). Essential for towing on F-150 & Super Duty.",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Factory (Bars Only)",
+        "description": "Standard cluster gauges without numeric readouts.",
+        "edits": [
+          { "module": "IPC", "address": "720-07-01", "pattern": "xxxx x*xx xx--", "value": "0" }
+        ]
+      },
+      {
+        "label": "Show Coolant & Trans Numeric Temps",
+        "description": "Shows live °F numbers above both temperature gauges.",
+        "edits": [
+          { "module": "IPC", "address": "720-07-01", "pattern": "xxxx x*xx xx--", "value": "5" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_seatbelt_minder",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Driver & Passenger Seatbelt Minder Chimes",
+    "category": "ChimesAndAlerts",
+    "summary": "Disables persistent seatbelt reminder chimes (useful on ranch, job site, boat ramp, or trail crawling).",
+    "note": "IPC 720-01-01 xxxx xx*x xx-- (0=Both Disabled, 2=Driver Only, 4=Passenger Only, 6=Both Enabled).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Both Enabled (Factory)",
+        "description": "Driver and passenger seatbelt chimes active.",
+        "edits": [
+          { "module": "IPC", "address": "720-01-01", "pattern": "xxxx xx*x xx--", "value": "6" }
+        ]
+      },
+      {
+        "label": "Both Disabled",
+        "description": "Disables both driver and passenger seatbelt minder chimes.",
+        "edits": [
+          { "module": "IPC", "address": "720-01-01", "pattern": "xxxx xx*x xx--", "value": "0" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_door_ajar_chime",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Door Ajar & Key-In-Ignition Chimes",
+    "category": "ChimesAndAlerts",
+    "summary": "Silences the repetitive Ford door-ajar chime when working around the truck or running doors-off.",
+    "note": "IPC 720-01-02 xxx* xxxx xx-- (0=Disabled, 2=Factory Enabled).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Factory Enabled",
+        "description": "Standard door-ajar warning chime.",
+        "edits": [
+          { "module": "IPC", "address": "720-01-02", "pattern": "xxx* xxxx xx--", "value": "2" }
+        ]
+      },
+      {
+        "label": "Door Ajar Chime Disabled",
+        "description": "Mutes the door-ajar chime.",
+        "edits": [
+          { "module": "IPC", "address": "720-01-02", "pattern": "xxx* xxxx xx--", "value": "0" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_turn_signal_flashes",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Lane-Change One-Touch Turn Signal Flash Count",
+    "category": "Lighting",
+    "summary": "Customize lane-change tap blink count (3, 4, 5, or 6 flashes). 5 flashes is ideal when towing trailers.",
+    "note": "SCCM 724-01-01 xxxx *xxx xx-- (6=3 flashes, 8=4 flashes, A=5 flashes, C=6 flashes).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "3 Flashes (Factory)",
+        "description": "Default 3 blinks on stalk tap.",
+        "edits": [
+          { "module": "SCCM", "address": "724-01-01", "pattern": "xxxx *xxx xx--", "value": "6" }
+        ]
+      },
+      {
+        "label": "4 Flashes",
+        "description": "4 blinks on stalk tap.",
+        "edits": [
+          { "module": "SCCM", "address": "724-01-01", "pattern": "xxxx *xxx xx--", "value": "8" }
+        ]
+      },
+      {
+        "label": "5 Flashes (Towing Favorite)",
+        "description": "5 blinks on stalk tap.",
+        "edits": [
+          { "module": "SCCM", "address": "724-01-01", "pattern": "xxxx *xxx xx--", "value": "A" }
+        ]
+      },
+      {
+        "label": "6 Flashes",
+        "description": "6 blinks on stalk tap.",
+        "edits": [
+          { "module": "SCCM", "address": "724-01-01", "pattern": "xxxx *xxx xx--", "value": "C" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_power_point_timeout",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "12V Power Point Timeout (Dashcam / Fridge)",
+    "category": "Convenience",
+    "summary": "Adjust how long the 12V accessory outlets stay live after turning the ignition off (great for dashcams or 12V coolers).",
+    "note": "BdyCM 726-57-01 **xx xxxx xx-- (11=75 min factory, 3C=4 hours, FF=Max extended timeout; BdyCM low-voltage cutoff still protects battery).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Factory (~75 Minutes)",
+        "description": "Default Ford power point timeout.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-57-01", "pattern": "**xx xxxx xx--", "value": "11" }
+        ]
+      },
+      {
+        "label": "4 Hours Extended",
+        "description": "Keeps 12V outlets powered for 4 hours after key off.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-57-01", "pattern": "**xx xxxx xx--", "value": "3C" }
+        ]
+      },
+      {
+        "label": "Maximum Extended Timeout",
+        "description": "Extended power point active duration (with BMS low-battery cutoff).",
+        "edits": [
+          { "module": "BdyCM", "address": "726-57-01", "pattern": "**xx xxxx xx--", "value": "FF" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_panic_alarm_mode",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Key Fob Panic Button — Require Double Press or Disable",
+    "category": "SecurityAndFleet",
+    "summary": "Stops accidental pocket panic alarm triggers by requiring two rapid clicks (or disabling panic button completely).",
+    "note": "BdyCM 726-01-02 xxx* xxxx xx-- (0=Disabled, 1=2 Presses Required, 2=Factory Single Press).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Factory (Single Press)",
+        "description": "Triggers panic alarm on single fob press.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-01-02", "pattern": "xxx* xxxx xx--", "value": "2" }
+        ]
+      },
+      {
+        "label": "Require 2 Presses (Recommended)",
+        "description": "Prevents pocket triggers while keeping panic alarm available.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-01-02", "pattern": "xxx* xxxx xx--", "value": "1" }
+        ]
+      },
+      {
+        "label": "Disabled",
+        "description": "Disables key fob panic button.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-01-02", "pattern": "xxx* xxxx xx--", "value": "0" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_secure_idle",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Secure Idle (Police Engine-On Shifter Lock)",
+    "category": "SecurityAndFleet",
+    "summary": "Locks the transmission in Park while the engine is idling if the key fob is taken outside the cabin.",
+    "note": "BdyCM 726-42-01 x*xx xxxx xx-- (0=Disabled, 1=Secure Idle Enabled).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Disabled (Factory)",
+        "description": "Normal shifter behavior when idling.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-42-01", "pattern": "x*xx xxxx xx--", "value": "0" }
+        ]
+      },
+      {
+        "label": "Secure Idle Enabled",
+        "description": "Prevents shifting out of Park without key fob inside vehicle.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-42-01", "pattern": "x*xx xxxx xx--", "value": "1" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_police_dark_mode",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "Silent / Police Dark Car Mode",
+    "category": "SecurityAndFleet",
+    "summary": "Suppresses exterior approach/puddle lights and interior dome lights when doors are opened (ideal for camping & hunting).",
+    "note": "BdyCM 726-41-02 x*xx xxxx xx-- (0=Normal Courtesy Lights, 1=Dark Car Mode).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Normal Courtesy Lighting (Factory)",
+        "description": "Standard courtesy/dome light operation.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-41-02", "pattern": "x*xx xxxx xx--", "value": "0" }
+        ]
+      },
+      {
+        "label": "Dark Mode Enabled",
+        "description": "All automatic door-open courtesy lights stay off.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-41-02", "pattern": "x*xx xxxx xx--", "value": "1" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_drl_brightness",
+    "source": "Livnitup 2021-2026 F-150 (Common)",
+    "title": "DRL LED Signature Strip Full Brightness",
+    "category": "Lighting",
+    "summary": "Boosts daytime running light LED signature strip brightness with parking lamps / low beams active.",
+    "note": "BdyCM 726-42-01 xxxx **xx xx-- (10=Factory dim ~16%, 4B=75% brightness, 64=100% full brightness).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus"],
+    "options": [
+      {
+        "label": "Factory Dimmed (~16%)",
+        "description": "Standard Ford nighttime DRL strip dimming.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-42-01", "pattern": "xxxx **xx xx--", "value": "10" }
+        ]
+      },
+      {
+        "label": "75% Brightness",
+        "description": "Noticeably brighter LED DRL bars without excessive glare.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-42-01", "pattern": "xxxx **xx xx--", "value": "4B" }
+        ]
+      },
+      {
+        "label": "100% Full Brightness",
+        "description": "Maximum LED signature bar intensity.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-42-01", "pattern": "xxxx **xx xx--", "value": "64" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_apim_nav_in_motion",
+    "source": "Livnitup 2021-2026 F-150 (APIM)",
+    "title": "SYNC 4 Navigation & Text Entry In Motion (Passenger Use)",
+    "category": "DisplayAndCluster",
+    "summary": "Unlocks touchscreen address entry, text browsing, and owner's manual viewing while the vehicle is moving (for front passenger use).",
+    "note": "APIM 7D0-02-01 **xx xxxx xx-- (5553=US factory lockout -> 5753=Unlocked EU/Passenger entry). Soft-reset APIM after write.",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "US Factory Lockout (55)",
+        "description": "Standard motion lockout active.",
+        "edits": [
+          { "module": "APIM", "address": "7D0-02-01", "pattern": "**xx xxxx xx--", "value": "55" }
+        ]
+      },
+      {
+        "label": "Passenger Entry Unlocked (57)",
+        "description": "Allows passenger touchscreen input while driving.",
+        "edits": [
+          { "module": "APIM", "address": "7D0-02-01", "pattern": "**xx xxxx xx--", "value": "57" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_apim_splash_screen",
+    "source": "Livnitup 2021-2026 F-150 (APIM)",
+    "title": "SYNC 4 Startup Boot Splash Animation",
+    "category": "DisplayAndCluster",
+    "summary": "Customize the SYNC 4 center display boot animation (Ford Oval, Ford Performance / Raptor, Bronco, Tremor, Lincoln).",
+    "note": "APIM 7D0-02-01 xxxx **xx xx--. Run APIM Soft Reset after writing.",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Bronco2022Plus", "Expedition2026"],
+    "options": [
+      {
+        "label": "Standard Ford Blue Oval",
+        "description": "Default Ford animation.",
+        "edits": [
+          { "module": "APIM", "address": "7D0-02-01", "pattern": "xxxx **xx xx--", "value": "01" }
+        ]
+      },
+      {
+        "label": "Ford Performance / Raptor",
+        "description": "Raptor / Ford Performance animation.",
+        "edits": [
+          { "module": "APIM", "address": "7D0-02-01", "pattern": "xxxx **xx xx--", "value": "0B" }
+        ]
+      },
+      {
+        "label": "Bronco Bucking Horse",
+        "description": "Ford Bronco animated startup.",
+        "edits": [
+          { "module": "APIM", "address": "7D0-02-01", "pattern": "xxxx **xx xx--", "value": "0C" }
+        ]
+      },
+      {
+        "label": "Bronco Raptor",
+        "description": "Bronco Raptor special splash animation.",
+        "edits": [
+          { "module": "APIM", "address": "7D0-02-01", "pattern": "xxxx **xx xx--", "value": "17" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_fake_engine_noise_ese",
+    "source": "Livnitup 2021-2026 F-150 (ACM)",
+    "title": "Disable Artificial Engine Sound Enhancement (ESE / ANC)",
+    "category": "ChimesAndAlerts",
+    "summary": "Turns off synthetic V8 engine sound piped through cabin speakers on EcoBoost / PowerBoost models.",
+    "note": "ACM 727-01-01 xxxx x*xx xx-- (0=ESE Disabled, 2=Factory Enabled).",
+    "platforms": ["F150_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Factory Enabled",
+        "description": "Synthetic speaker engine sound active.",
+        "edits": [
+          { "module": "ACM", "address": "727-01-01", "pattern": "xxxx x*xx xx--", "value": "2" }
+        ]
+      },
+      {
+        "label": "Disabled (Pure Natural Sound)",
+        "description": "Turns off artificial piped-in engine noise.",
+        "edits": [
+          { "module": "ACM", "address": "727-01-01", "pattern": "xxxx x*xx xx--", "value": "0" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_tpms_thresholds",
+    "source": "Livnitup 2021-2026 F-150 & Super Duty",
+    "title": "TPMS Placard Warning Thresholds (Front / Rear PSI)",
+    "category": "TowingAndTires",
+    "summary": "Adjust front and rear TPMS low-pressure trigger thresholds for larger off-road tires or unloaded Super Duty comfort.",
+    "note": "BdyCM 726-10-01 xx** **xx xx-- (hex PSI: 23=35 PSI, 32=50 PSI, 37=55 PSI, 41=65 PSI, 50=80 PSI).",
+    "platforms": ["F150_2022Plus", "F250_2022Plus", "F450_2022Plus", "Expedition2026", "Bronco2022Plus"],
+    "options": [
+      {
+        "label": "35 PSI Front / 35 PSI Rear (Off-Road / F-150 / Bronco)",
+        "description": "Ideal for 33\"–37\" off-road tires.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-10-01", "pattern": "xx** **xx xx--", "value": "2323" }
+        ]
+      },
+      {
+        "label": "50 PSI Front / 50 PSI Rear (Super Duty Unloaded)",
+        "description": "Comfortable unloaded ride on F-250/F-450 without TPMS light.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-10-01", "pattern": "xx** **xx xx--", "value": "3232" }
+        ]
+      },
+      {
+        "label": "65 PSI Front / 80 PSI Rear (Super Duty Heavy Tow)",
+        "description": "Factory heavy hauling pressure thresholds.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-10-01", "pattern": "xx** **xx xx--", "value": "4150" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "superduty_dpf_percent_screen",
+    "source": "Livnitup 2022-2026 Super Duty (IPC)",
+    "title": "DPF Filter % Full Gauge & Auto-Regen Checkbox (6.7L PowerStroke)",
+    "category": "TowingAndTires",
+    "summary": "Unlocks the factory-hidden Diesel Particulate Filter soot load percentage screen and manual Auto-Regen disable checkbox in the cluster.",
+    "note": "IPC 720-07-02 *xxx xxxx xx-- (7=Show DPF % + Auto-Regen toggle, 0=Hidden). For F-250 / F-450 6.7L PowerStroke.",
+    "platforms": ["F250_2022Plus", "F450_2022Plus"],
+    "options": [
+      {
+        "label": "Hidden (Factory)",
+        "description": "DPF soot % screen hidden.",
+        "edits": [
+          { "module": "IPC", "address": "720-07-02", "pattern": "*xxx xxxx xx--", "value": "0" }
+        ]
+      },
+      {
+        "label": "Show DPF % Full + Auto-Regen Checkbox",
+        "description": "Enables live DPF % Full display and Auto-Regen toggle in cluster.",
+        "edits": [
+          { "module": "IPC", "address": "720-07-02", "pattern": "*xxx xxxx xx--", "value": "7" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "f150_auto_start_stop_bms",
+    "source": "Livnitup 2021-2026 F-150 (BdyCM)",
+    "title": "Auto Start/Stop Extended Strategy",
+    "category": "Convenience",
+    "summary": "Configure BdyCM Auto Start/Stop enablement flag.",
+    "note": "BdyCM 726-48-02 x*xx xxxx xx--. Note: on 2022+ Fords, check whether BMS smart charging is affected on your trim.",
+    "platforms": ["F150_2022Plus", "Bronco2022Plus", "Expedition2026"],
+    "options": [
+      {
+        "label": "Factory Enabled",
+        "description": "Standard Auto Start/Stop behavior.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-48-02", "pattern": "x*xx xxxx xx--", "value": "1" }
+        ]
+      },
+      {
+        "label": "Disabled in BdyCM",
+        "description": "Inhibits Auto Start/Stop.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-48-02", "pattern": "x*xx xxxx xx--", "value": "0" }
+        ]
+      }
+    ]
+  }
+]

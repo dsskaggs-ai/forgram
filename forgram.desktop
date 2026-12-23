@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Forgram
+Comment=Forgram toolkit for Linux Ford diagnostics and As-Built programming with Vgate vLinker FS USB. Independent project built with respect for FORScan and its team.
+Exec=forgram
+Icon=forgram
+Terminal=false
+Type=Application
+Categories=Utility;Development;
+Keywords=ford;obd2;forscan;vlinker;can;diagnostics;

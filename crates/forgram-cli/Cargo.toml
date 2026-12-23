@@ -1,0 +1,21 @@
+[package]
+name = "forgram-cli"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "Forgram CLI, HTTP API and MCP server for Linux Ford diagnostics and As-Built programming with Vgate vLinker FS USB. Independent project built with respect for FORScan and its team."
+
+[[bin]]
+name = "forgram-cli"
+path = "src/main.rs"
+
+[dependencies]
+forscan-core = { path = "../forscan-core" }
+clap.workspace = true
+tiny_http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+env_logger.workspace = true
+log.workspace = true

@@ -1,0 +1,12 @@
+# Vgate vLinker FS USB (FTDI FT232R / FT231X) udev rules for Linux (Arch/Omarchy, Ubuntu, Fedora)
+# Install with:
+#   sudo cp 99-vlinker-fs.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#   sudo usermod -aG uucp "$USER"   # (Arch/Omarchy) or dialout (Ubuntu/Debian)
+
+# Standard FTDI FT232R (0403:6001) & FT231X (0403:6015) used by Vgate vLinker FS USB
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", SYMLINK+="obd-adapter", MODE="0666", TAG+="uaccess"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", SYMLINK+="obd-adapter", MODE="0666", TAG+="uaccess"
+
+# Set low FTDI USB latency timer (1ms instead of 16ms) for blazing-fast UDS scans!
+ACTION=="add", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTR{latency_timer}="1"

@@ -1,0 +1,16 @@
+[package]
+name = "forscan-core"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "Forgram protocol engine for Linux Ford diagnostics and As-Built programming with Vgate vLinker FS USB. Independent project built with respect for FORScan and its team."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+dirs.workspace = true
+log.workspace = true
+serialport.workspace = true

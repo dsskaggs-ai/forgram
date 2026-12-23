@@ -1,0 +1,198 @@
+[
+  {
+    "id": "bronco_goat_sport",
+    "source": "Bronco6G 2021-2026 Spreadsheet (ABS)",
+    "title": "Unlock G.O.A.T. Mode — Sport Mode (Badlands / Black Diamond)",
+    "category": "TowingAndTires",
+    "summary": "Unlocks Sport G.O.A.T. drive mode on Broncos that omitted it from the factory (such as Badlands & Black Diamond). Sharpens throttle, steering, and 4A engagement.",
+    "note": "ABS 760-04-03 xxxx xxxx x*-- -> B. Writing to ABS temporarily triggers dash warnings; clear all DTCs and cycle ignition immediately after writing.",
+    "platforms": ["Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Factory Setting (9)",
+        "description": "Standard Badlands/Black Diamond drive mode mask without Sport.",
+        "edits": [
+          { "module": "ABS", "address": "760-04-03", "pattern": "xxxx xxxx x*--", "value": "9" }
+        ]
+      },
+      {
+        "label": "Unlock Sport Mode (B)",
+        "description": "Enables Sport G.O.A.T. mode on the dial.",
+        "edits": [
+          { "module": "ABS", "address": "760-04-03", "pattern": "xxxx xxxx x*--", "value": "B" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bronco_goat_baja",
+    "source": "Bronco6G 2021-2026 Spreadsheet (ABS)",
+    "title": "Unlock G.O.A.T. Mode — Baja Mode",
+    "category": "TowingAndTires",
+    "summary": "Unlocks high-speed desert/off-road Baja G.O.A.T. drive mode on Big Bend, Outer Banks, Black Diamond, or Base Broncos.",
+    "note": "ABS 760-04-03 xxxx x*xx xx-- -> 2. Clear ABS DTCs and cycle ignition after writing.",
+    "platforms": ["Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Disabled (0)",
+        "description": "Baja mode not shown on G.O.A.T. dial.",
+        "edits": [
+          { "module": "ABS", "address": "760-04-03", "pattern": "xxxx x*xx xx--", "value": "0" }
+        ]
+      },
+      {
+        "label": "Unlock Baja Mode (2)",
+        "description": "Adds Baja mode to G.O.A.T. dial.",
+        "edits": [
+          { "module": "ABS", "address": "760-04-03", "pattern": "xxxx x*xx xx--", "value": "2" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bronco_goat_rock_crawl",
+    "source": "Bronco6G 2021-2026 Spreadsheet (ABS)",
+    "title": "Unlock G.O.A.T. Mode — Rock Crawl Mode",
+    "category": "TowingAndTires",
+    "summary": "Unlocks low-speed Rock Crawl G.O.A.T. drive mode with 4L mapping and gentle throttle progression.",
+    "note": "ABS 760-04-03 xxxx xxx* xx-- -> 3. Clear ABS DTCs and cycle ignition after writing.",
+    "platforms": ["Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Disabled (1)",
+        "description": "Rock Crawl omitted.",
+        "edits": [
+          { "module": "ABS", "address": "760-04-03", "pattern": "xxxx xxx* xx--", "value": "1" }
+        ]
+      },
+      {
+        "label": "Unlock Rock Crawl Mode (3)",
+        "description": "Adds Rock Crawl mode to G.O.A.T. dial.",
+        "edits": [
+          { "module": "ABS", "address": "760-04-03", "pattern": "xxxx xxx* xx--", "value": "3" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bronco_goat_mud_ruts",
+    "source": "Bronco6G 2021-2026 Spreadsheet (ABS)",
+    "title": "Unlock G.O.A.T. Mode — Mud/Ruts Mode",
+    "category": "TowingAndTires",
+    "summary": "Unlocks Mud/Ruts G.O.A.T. drive mode for deep mud, ruts, and loose off-road traction.",
+    "note": "ABS 760-04-03 xxxx xxxx *x-- -> A. Clear ABS DTCs and cycle ignition after writing.",
+    "platforms": ["Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Disabled (8)",
+        "description": "Mud/Ruts omitted.",
+        "edits": [
+          { "module": "ABS", "address": "760-04-03", "pattern": "xxxx xxxx *x--", "value": "8" }
+        ]
+      },
+      {
+        "label": "Unlock Mud/Ruts Mode (A)",
+        "description": "Adds Mud/Ruts mode to G.O.A.T. dial.",
+        "edits": [
+          { "module": "ABS", "address": "760-04-03", "pattern": "xxxx xxxx *x--", "value": "A" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bronco_tire_size_recal",
+    "source": "Bronco6G 2021-2026 Spreadsheet (BdyCM)",
+    "title": "Bronco Tire Size Speedometer Recalibration (32\" / 33\" / 35\" / 37\")",
+    "category": "TowingAndTires",
+    "summary": "Updates tire rolling circumference (mm) in BdyCM so speedometer, odometer, and 10R60 shift points stay accurate after upgrading tires.",
+    "note": "BdyCM 726-15-01 xxxx **** xx-- (circumference in mm hex: 09D8=32\", 0A24=33\" Badlands, 0A9C=35\" Sasquatch, 0B28=37\"). IMPORTANT: Run 'PCM / AWD Module Relearn' in Service Routines afterward to clear P160A!",
+    "platforms": ["Bronco2022Plus"],
+    "options": [
+      {
+        "label": "32\" Factory (255/75R17 — 2520 mm)",
+        "description": "Sets BdyCM circumference to 09D8 (2520 mm).",
+        "edits": [
+          { "module": "BdyCM", "address": "726-15-01", "pattern": "xxxx **** xx--", "value": "09D8" }
+        ]
+      },
+      {
+        "label": "33\" Badlands (285/70R17 — 2596 mm)",
+        "description": "Sets BdyCM circumference to 0A24 (2596 mm).",
+        "edits": [
+          { "module": "BdyCM", "address": "726-15-01", "pattern": "xxxx **** xx--", "value": "0A24" }
+        ]
+      },
+      {
+        "label": "35\" Sasquatch (315/70R17 — 2716 mm)",
+        "description": "Sets BdyCM circumference to 0A9C (2716 mm).",
+        "edits": [
+          { "module": "BdyCM", "address": "726-15-01", "pattern": "xxxx **** xx--", "value": "0A9C" }
+        ]
+      },
+      {
+        "label": "37\" Aftermarket (37x12.5R17 — 2856 mm)",
+        "description": "Sets BdyCM circumference to 0B28 (2856 mm).",
+        "edits": [
+          { "module": "BdyCM", "address": "726-15-01", "pattern": "xxxx **** xx--", "value": "0B28" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bronco_acm_flat_eq",
+    "source": "Bronco6G 2021-2026 Spreadsheet (ACM)",
+    "title": "Flatten Factory Speaker EQ & Remove Rear Bass Roll-Off",
+    "category": "DisplayAndCluster",
+    "summary": "Removes Ford's aggressive factory bass roll-off on the rear pods so upgraded Bronco speakers & aftermarket amps sound full and clean.",
+    "note": "ACM 727-01-02 x*xx xxxx xx-- (0=Flat EQ / No Factory Bass Roll-Off, 1=Factory Bronco EQ Curve).",
+    "platforms": ["Bronco2022Plus"],
+    "options": [
+      {
+        "label": "Factory Bronco EQ Curve (Bass Roll-Off)",
+        "description": "Default Ford EQ limiting rear pod bass.",
+        "edits": [
+          { "module": "ACM", "address": "727-01-02", "pattern": "x*xx xxxx xx--", "value": "1" }
+        ]
+      },
+      {
+        "label": "Flat EQ — Full Range Rear Speakers (Recommended Upgrade)",
+        "description": "Sends full-range flat audio signal to rear speaker pods / aftermarket amp.",
+        "edits": [
+          { "module": "ACM", "address": "727-01-02", "pattern": "x*xx xxxx xx--", "value": "0" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bronco_offroad_tpms_28psi",
+    "source": "Bronco6G 2021-2026 Spreadsheet (BdyCM)",
+    "title": "Bronco Off-Road Low-PSI TPMS Alert Threshold",
+    "category": "TowingAndTires",
+    "summary": "Lowers low-pressure warning threshold for airing down or running E-load 35\"/37\" tires at lower street pressures.",
+    "note": "BdyCM 726-10-01 xx** **xx xx-- (1C=28 PSI, 20=32 PSI, 23=35 PSI, 27=39 PSI factory).",
+    "platforms": ["Bronco2022Plus"],
+    "options": [
+      {
+        "label": "39 PSI Factory (Sasquatch)",
+        "description": "Factory 39 PSI placard threshold.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-10-01", "pattern": "xx** **xx xx--", "value": "2727" }
+        ]
+      },
+      {
+        "label": "32 PSI Street Comfort",
+        "description": "Great daily pressure for 35\"/37\" tires.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-10-01", "pattern": "xx** **xx xx--", "value": "2020" }
+        ]
+      },
+      {
+        "label": "28 PSI Trail Ready",
+        "description": "Prevents TPMS chime when running softer trail pressures.",
+        "edits": [
+          { "module": "BdyCM", "address": "726-10-01", "pattern": "xx** **xx xx--", "value": "1C1C" }
+        ]
+      }
+    ]
+  }
+]
