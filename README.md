@@ -8,6 +8,10 @@ I have a lot of respect for the people behind **FORScan**. They've spent decades
 
 > **Built around one adapter — the Vgate vLinker FS USB.** Other OBD-II adapters may need code changes. Selecting a different serial port only changes how Forgram finds the device. The [driver](crates/forscan-core/src/transport/vlinker.rs) also expects specific initialization, baud rate and CAN bus switching commands. The vLinker FS USB cannot reach CAN-FD-only modules.
 
+[Download for Linux](#download-for-linux-x86-64) · [See a shortcut in action](#preview-a-shortcut-in-the-simulator)
+
+![Forgram v0.1.0 dashboard connected to the 2022 F-150 Bench Simulator in read-only mode, with 28 modules online and one simulated fault code.](docs/screenshots/f150-dashboard.png)
+
 ## Shortcuts for specific Fords
 
 **Easy Tweaks** puts 28 presets from the [two bundled packs](crates/forscan-core/data) behind plain-English names. For example, Global Windows groups changes to the body controller, both front door modules and the SYNC module. You can preview the before-and-after values together without looking up four sets of hex addresses.
@@ -21,9 +25,21 @@ I have a lot of respect for the people behind **FORScan**. They've spent decades
 
 These are software profiles. Availability depends on trim, equipment, firmware and reachable modules. A preset cannot add missing hardware. Verify each change against your vehicle's original configuration.
 
-### Try it without a vehicle
+### Preview a shortcut in the simulator
 
-Open the Bench Simulator in the desktop app or run these read-only previews from a checkout with the [build prerequisites](#installation-linux) installed.
+**1. Launch the simulated F-150.** On the dashboard above, select **2022+ Ford F-150 (P702)** and click **Launch Bench Simulator**. All three screenshots use Forgram v0.1.0 with simulated data. You can follow along without a vehicle or USB adapter.
+
+**2. Choose the window shortcut.** Open **Easy Tweaks → Convenience & Windows**. Under **Global Window Open & Close**, select **Global Open & Close Enabled**. The blue selection shows your proposed setting. The green label still shows the current factory setting.
+
+![Easy Tweaks with Global Open and Close selected, the current value still disabled, and mirror options below.](docs/screenshots/f150-easy-tweaks.png)
+
+**3. Review the four changes.** Click **Review & Write** to open the preview. Compare **Before (Vehicle)** and **After (New)** for the SYNC, body and two door modules. Leave **Read-Only Safe Mode** on and click **Cancel** to exit without writing.
+
+![Read-only confirmation dialog showing the before and after bytes for APIM, BdyCM, DDM and PDM, with the write button disabled.](docs/screenshots/f150-global-windows-preview.png)
+
+### Try the simulator from the command line
+
+From a source checkout, run these read-only previews with the [build prerequisites](#installation-linux) installed.
 
 ```bash
 cargo run --bin forgram-cli -- --json --sim f150 mods preview f150_global_windows 1
